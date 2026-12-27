@@ -1,0 +1,591 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{microtype}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+\raggedbottom
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ap}{D}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\nt}[1]{\phantomsection\label{nt:#1}}
+\newcommand{\secl}[1]{\hyperref[sec:#1]{\S\ref*{sec:#1}}}
+\newcommand{\defp}[1]{\hyperref[nt:#1]{p.~\pageref*{nt:#1}}}
+\newcommand{\defs}[3]{\hyperref[nt:#1]{#2~\ref*{#3}, p.~\pageref*{nt:#1}}}
+\newcommand{\defl}[2]{\defs{#1}{Lemma}{lem:#2}}
+\newcommand{\defeq}[1]{\hyperref[#1]{(\ref*{#1}), p.~\pageref*{#1}}}
+
+\title[Weak mixing, zero entropy and nonzero exponents]{A weakly mixing incompressible Sobolev flow\\ with zero entropy and nonzero Lyapunov exponents}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\subjclass[2020]{Primary 37A25, 37A35. Secondary 34A36, 35Q49, 37A10, 37H15}
+\keywords{weak mixing, metric entropy, Lyapunov exponents, incompressible transport, regular Lagrangian flow, time change}
+
+\pagestyle{plain}
+\begin{document}
+\begin{abstract}
+We give a time-independent divergence-free velocity on the four-torus, in \(W^{1,p}\) for every finite \(p\), whose time-one map is weakly mixing, has zero entropy and has Lyapunov exponents \(\log2,0,0,-\log2\) almost everywhere. It is a special case of the following. Let \(T\) be the ergodic time-one map of a time-periodic divergence-free velocity on the torus \(\T^d\) which is in \(W^{1,p}\) jointly in time and space for every finite \(p\), and let \(\alpha\) be a suitable Liouville number such that no \(e^{2\pi ik\alpha}\), with \(k\ne0\) an integer, is an eigenvalue of \(T\). Then there is a time-independent velocity on \(\T^{d+2}\) in the same classes whose time-one map is weakly mixing, has the entropy of \(T\), and has the exponents of \(T\) together with two zeros. The time-one map of the latter, with a heat pulse of strength \(\kappa\) after each step, has a dissipation time which is not \(O(\kappa^{-1+\gamma})\) for any \(\gamma>0\).
+\end{abstract}
+\maketitle
+\pagestyle{plain}
+
+\section{Introduction}\label{sec:intro}
+We prove that there is a time-independent divergence-free velocity on the four-dimensional torus, in the Sobolev class \(W^{1,p}\) for every finite \(p\), whose time-one map is weakly mixing and has zero entropy although its Lyapunov exponents are not all zero.
+
+\phantomsection\label{nt:torus}For an integer \(n\ge1\) let \(\T^n=\R^n/\Z^n\) carry the flat distance \(\dist\) and the Lebesgue probability measure; \(|E|\) is the measure of a measurable set \(E\), and \phantomsection\label{nt:dd}\(\dd x\) denotes Lebesgue measure in the variable \(x\), and similarly for other variables. \phantomsection\label{nt:v}For a bounded, one-periodic in time, divergence-free velocity \(v\) with \(v\in L^1(\T;W^{1,1}(\T^n))\), DiPerna and Lions \cite{DL} give a unique regular Lagrangian flow: \phantomsection\label{nt:Xv}maps \(X^v_t\), \(t\in\R\), preserving Lebesgue measure, such that for almost every \(x\in\T^n\) the curve \(t\mapsto X^v_tx\) is an absolutely continuous solution of \(\dot x=v(t,x)\) with \(X^v_0x=x\); here the dot is the derivative in \(t\). All velocities below are of this kind, and by the \phantomsection\label{nt:tone}time-one map of \(v\) we mean the flow from time \(0\) to time \(1\). Entropy, ergodicity and mixing refer to Lebesgue measure. \phantomsection\label{nt:h}We write \(h(G)\) for the metric entropy of a measurable map \(G\) preserving it. \phantomsection\label{nt:log}Logarithms are natural. \phantomsection\label{nt:wmdef}A map preserving a probability measure is weakly mixing if every square integrable eigenfunction of its Koopman operator \(f\mapsto f\circ G\) is constant, and every invariant function is constant \cite{Wal}. Lyapunov exponents are those of the approximate derivative cocycle; see Section~\ref{sec:flows}.
+
+\begin{theorem}\label{thm:four}
+There is a time-independent divergence-free velocity on \(\T^4\), in \(W^{1,p}\) for every \(p<\infty\), whose time-one map is weakly mixing, has zero entropy, and has Lyapunov exponents
+\[
+ (\log2,\,0,\,0,\,-\log2)
+\]
+almost everywhere. One may take \eqref{Wdef} with \(b\) the velocity of \cite[Theorem~12.1]{S} and \(k_j=(j+1)!/2\).
+\end{theorem}
+
+In plain words, a time-independent incompressible flow on the four-torus can make correlations die out on average over long times and create no entropy, while its derivative still grows exponentially in one direction and shrinks exponentially in another at almost every point. The formula \eqref{Wdef} below builds \(W\) from a number \(\alpha\) and a time-periodic velocity \(b\), and the integers \(k_j\) fix \(\alpha\) through \eqref{alphadef}.
+
+This gives a velocity of the kind asked for in the question on mixing among the open problems of \cite{S}: the time-one map is weakly mixing with zero entropy and exponents \(\log2\), \(-\log2\) and otherwise zero.
+
+For incompressible time-periodic velocities in \(W^{1,p}\), \(p>1\), Bru\'e, Colombo and Johansson proved Ruelle's inequality, which bounds the entropy by the integral of the sum of the positive Lyapunov exponents \cite{BCJ}, and they proved Pesin's formula, which says that the two are equal, when the velocity has a fractional derivative of positive order beyond the first \cite{BCJP}. The time-one maps of Theorem~\ref{thm:four} have entropy zero and positive exponent \(\log2\). So the inequality is strict although the map is weakly mixing, and \(W\) has no such fractional derivative in \(L^1\). The failure of the formula in \(W^{1,p}\) is shown in \cite{S}; Theorem~\ref{thm:four} adds weak mixing and a velocity which does not depend on time.
+
+For velocities of bounded variation, Zizza \cite{Ziz} constructed a divergence-free velocity whose time-one map is weakly mixing but not strongly mixing. The map of Theorem~\ref{thm:four} built from \cite[Theorem~12.1]{S} is also not strongly mixing; see Remark~\ref{rem:notmixing}.
+
+Theorem~\ref{thm:four} is a case of a general construction, which uses the following data.
+
+Fix integers \(k_j\), \(j\ge1\), with
+\begin{equation}\label{growth}
+ k_1=1,\qquad k_{j+1}\ge (j+2)k_j\qquad(j\ge1),
+\end{equation}
+and put
+\begin{equation}\label{alphadef}
+ \alpha=\sum_{j\ge1}2^{-k_j},\qquad q_n=2^{k_n},\qquad p_n=q_n\sum_{j\le n}2^{-k_j},
+\end{equation}
+so that \(p_n\) is a positive integer for every \(n\ge1\). Define at \((c,s)\in\T^2\)
+\begin{equation}\label{phidef}
+ \varphi(c,s)=1+\frac1{10}\sum_{n\ge1}q_n^{-n}\cos 2\pi(q_nc-p_ns).
+\end{equation}
+\phantomsection\label{nt:S}For real \(s\) let \(S(c,s)=\int_0^s\varphi(c,\sigma)\dd\sigma\). Since \(p_n\ne0\), we have \(\int_0^1\varphi(c,\sigma)\dd\sigma=1\). By Lemma~\ref{lem:numbers}, \(\varphi\) is smooth and positive, so \(s\mapsto S(c,s)\) is a diffeomorphism of the circle. Denote by \phantomsection\label{nt:sinv}\(\sigma\mapsto s(c,\sigma)\) its inverse.
+
+\phantomsection\label{nt:b}Let \(d\ge1\) and let \(b=b(s,x)\) be a velocity on \(\T^d\), depending on the time \(s\) and the point \(x\in\T^d\) and one-periodic in \(s\), with
+\begin{equation}\label{bclass}
+ b\in W^{1,p}(\T\times\T^d;\R^d)\quad\text{for every }p<\infty,\qquad \operatorname{div}_xb=0,
+\end{equation}
+where \phantomsection\label{nt:div}\(\operatorname{div}_x\) is the divergence in \(x\), and let \phantomsection\label{nt:T}\(T\) be its time-one map. On \(\T^{d+2}\), with coordinates \((c,\sigma,x)\), define
+\begin{equation}\label{Wdef}
+ W(c,\sigma,x)=\left(\frac{\alpha}{\varphi(c,s)},\;\;1+\alpha\frac{\partial_cS(c,s)}{\varphi(c,s)},\;\;\frac{b(s,x)}{\varphi(c,s)}\right),\qquad s=s(c,\sigma),
+\end{equation}
+where \(\partial_c\) is the partial derivative in \(c\), and let \phantomsection\label{nt:F}\(F\) be the time-one map of \(W\).
+
+\begin{theorem}\label{thm:general}
+Assume \eqref{growth}--\eqref{alphadef} and \eqref{bclass}, that \(T\) is ergodic, and that for no integer \phantomsection\label{nt:kk}\(k\ne0\) is \(e^{2\pi ik\alpha}\) an eigenvalue of the Koopman operator of \(T\). Then \(W\) is a time-independent divergence-free velocity on \(\T^{d+2}\) which belongs to \(W^{1,p}\) for every \(p<\infty\), and
+\begin{enumerate}
+\item \(F\) is weakly mixing;
+\item \(h(F)=h(T)\);
+\item at almost every point the Lyapunov exponents of \(F\), with multiplicity, are the \(d\) exponents of \(T\) together with two zeros.
+\end{enumerate}
+For each such \(T\) there are uncountably many \(\alpha\) as required.
+\end{theorem}
+
+The planar velocity of \cite[Theorem~12.1]{S} satisfies the hypotheses of Theorem~\ref{thm:general} with every \(\alpha\) as above, and this gives Theorem~\ref{thm:four}.
+
+The idea is as follows. Slow down the flow of \((\alpha,1,b)\) on \(\T\times\T\times\T^d\), with points \((c,s,y)\), \phantomsection\label{nt:y}\(y\in\T^d\), by the factor \(\varphi\). The result is a special flow over \((c,y)\mapsto(c+\alpha,Ty)\) whose return time depends only on \(c\). Along a sequence of numbers of returns this return time, summed over the returns, oscillates in \(c\) by a fixed amount, while the base rotation nearly returns. This excludes all nonzero eigenvalues of the flow, whatever \(T\) is. The use of time changes of linear flows to produce weak mixing goes back to \v{S}klover, and the use of lacunary return times for this is also known; see the introduction of \cite{FW}. A change of the variable \(s\) then makes the slowed velocity divergence-free for Lebesgue measure. A time change of this kind does not create entropy or exponential growth of derivatives in the two added directions.
+
+Section~\ref{sec:flows} collects facts on approximate derivatives and on flows of Sobolev velocities, including the definition of the Lyapunov exponents used here. Section~\ref{sec:model} checks that \(W\) is divergence-free and writes its flow as a special flow. Section~\ref{sec:mixing} proves weak mixing and Section~\ref{sec:entropy} computes the entropy. Section~\ref{sec:exp} computes the Lyapunov exponents and proves both theorems. Section~\ref{sec:diss} shows that the dissipation time of \(F\) gains no power of the noise strength. Section~\ref{sec:open} lists open problems, and a table of notation closes the note.
+
+\section{Flows of Sobolev velocities}\label{sec:flows}
+\phantomsection\label{nt:apD}Let \(m,k\ge1\) be integers. A measurable map \(G:\T^m\to\T^k\) has approximate derivative \(A=\ap G(x)\), a \(k\times m\) matrix, at \(x\) if, for every \phantomsection\label{nt:tol}\(\eps>0\), the set of \(x'\) with \(\dist(G(x'),G(x)+A(x'-x))>\eps\,\dist(x',x)\) has density zero at \(x\). Here \phantomsection\label{nt:short}\(x'-x\) is the short difference, the representative of least length in \(\R^m\). All derivatives of measurable maps below are understood in this sense, and for smooth maps they are the usual ones. \phantomsection\label{nt:clip}Call \(G\) \emph{countably Lipschitz} if there are measurable sets \(E_i\) covering \(\T^m\) up to a null set such that \(G\), after a change on a null set, is Lipschitz on each \(E_i\).
+
+\begin{lemma}\label{lem:chain}
+\begin{enumerate}
+\item A countably Lipschitz map is approximately differentiable almost everywhere.
+\item Let \phantomsection\label{nt:G12}\(G_2:\T^m\to\T^l\) and \(G_1:\T^l\to\T^k\), with \(l\ge1\) an integer, be countably Lipschitz, and suppose that \(G_2^{-1}\) maps null sets to null sets. Then \(G_1\circ G_2\) is countably Lipschitz and \(\ap(G_1\circ G_2)(x)=\ap G_1(G_2x)\,\ap G_2(x)\) for almost every \(x\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Subdividing the sets, we may assume that \(E_i\) and \(G(E_i)\) have diameter less than \(1/4\). Lifting and extending each coordinate, we get a Lipschitz map \phantomsection\label{nt:gi}\(g_i\) equal to \(G\) on \(E_i\) \cite{EG}. By Rademacher's theorem and the Lebesgue density theorem \cite{EG}, almost every \(x\in E_i\) is a density point of \(E_i\) at which \(g_i\) is differentiable. At such a point the usual derivative \(Dg_i(x)\) is the approximate derivative of \(G\).
+
+(2) Let \(E_i\), \(g_i\) be as above for \(G_2\) and \phantomsection\label{nt:Ej}\(E'_j\), \(g'_j\) for \(G_1\), with the lifts chosen compatibly. The sets \(E_i\cap G_2^{-1}(E'_j)\) cover \(\T^m\) up to a null set, and on each of them \(G_1\circ G_2=g'_j\circ g_i\). The set of \phantomsection\label{nt:w}points \(w\in E'_j\subset\T^l\) at which \(\ap G_1(w)\ne Dg'_j(w)\), or at which one of the two is undefined, is null, hence so is its preimage. Thus at almost every point \(x\) of \(E_i\cap G_2^{-1}(E'_j)\) we have a density point of this set, \(Dg_i(x)=\ap G_2(x)\) and \(Dg'_j(g_ix)=\ap G_1(G_2x)\). Apply the chain rule to \(g'_j\circ g_i\).
+\end{proof}
+
+\leavevmode\phantomsection\label{nt:vflow}In Lemma~\ref{lem:lip} and Lemma~\ref{lem:cocycle}, \(v\) is a velocity on \(\T^n\), one-periodic in time, with \(v\in W^{1,p}(\T\times\T^n;\R^n)\) for every \(p<\infty\) and \(\operatorname{div}_xv=0\), and \(X^v_t\), \(t\in\R\), is its regular Lagrangian flow from time zero. By Sobolev embedding \cite{EG} \(v\) has a continuous representative, which we use. In particular \(v\) is bounded.
+
+\begin{lemma}\label{lem:lip}
+There are \phantomsection\label{nt:L}\(L\ge0\) in \(L^1(\T^n)\) and a set \(\Omega_0\subset\T^n\) of full measure such that
+\begin{equation}\label{pointlip}
+ \dist(X^v_tx,X^v_tx')\le e^{L(x)}\dist(x,x')\qquad(x,x'\in\Omega_0,\ 0\le t\le1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put \phantomsection\label{nt:gamma}\(\gamma=n+1\) and \phantomsection\label{nt:eta}\(\eta(t,x)=|\nabla_xv(t,x)|^\gamma\), where \(\nabla_x\) is the gradient in \(x\) and \(|\cdot|\) the Euclidean norm of a matrix. Then \(\eta\in L^1(\T\times\T^n)\). Consider the \phantomsection\label{nt:Meta}maximal function, taken periodically,
+\[
+ M\eta(t,x)=\sup_{0<\rho\le2\sqrt n}\frac1{|B(x,\rho)|}\int_{B(x,\rho)}\eta(t,z)\dd z ,
+\]
+where \phantomsection\label{nt:ball}\(B(x,\rho)\subset\R^n\) is the ball of centre \(x\) and radius \(\rho\), and \(z\) is the variable of integration. For almost every \(t\) we have \(v(t,\cdot)\in W^{1,\gamma}(\T^n)\) with weak gradient \(\nabla_xv(t,\cdot)\). Morrey's inequality \cite{EG}, applied on a ball of radius \(2\dist(x,x')\le\sqrt n\) about \(x\), gives for such \(t\) and all \(x,x'\)
+\begin{equation}\label{morrey}
+ |v(t,x)-v(t,x')|\le C\,\dist(x,x')\,(M\eta(t,x))^{1/\gamma}.
+\end{equation}
+Here and below \phantomsection\label{nt:C}\(C\) denotes a positive constant; in this section it depends only on \(n\). We check that \((M\eta)^{1/\gamma}\) is integrable. Fix \(t\) and a level \phantomsection\label{nt:mu}\(\mu>0\). Each \(x\in[0,1)^n\) with \(M\eta(t,x)>\mu\) is the centre of a ball of radius at most \(2\sqrt n\) on which the mean of \(\eta\) exceeds \(\mu\). By the Vitali covering theorem \cite{EG} there are disjoint balls \phantomsection\label{nt:Bi}\(B_i\) among these whose fivefold dilates cover all such \(x\). All \(B_i\) lie in a fixed cube which is covered by boundedly many fundamental domains. Hence
+\[
+ |\{x:M\eta(t,x)>\mu\}|\le 5^n\sum_i|B_i|\le\frac{5^n}{\mu}\sum_i\int_{B_i}\eta(t,z)\dd z\le\frac{C}{\mu}\|\eta(t,\cdot)\|_{L^1(\T^n)} .
+\]
+Since \(\gamma>1\), integration over the levels \phantomsection\label{nt:a}\(a>0\) gives
+\[
+ \int_{\T^n}(M\eta)^{1/\gamma}\dd x=\int_0^\infty|\{M\eta>a^\gamma\}|\dd a
+ \le1+C\|\eta(t,\cdot)\|_{L^1}\int_1^\infty a^{-\gamma}\dd a ,
+\]
+which is integrable in \(t\).
+
+Set \(L(x)=C\int_0^1(M\eta(t,X^v_tx))^{1/\gamma}\dd t\), with \(C\) as in \eqref{morrey}. Since \(X^v_t\) preserves measure, \(L\in L^1(\T^n)\). Let \(\Omega_0\) consist of the \(x\) with \(L(x)<\infty\) for which \(t\mapsto X^v_tx\) solves the equation. For \(x,x'\in\Omega_0\) the function \phantomsection\label{nt:deltat}\(\delta(t)=\dist(X^v_tx,X^v_tx')\) is Lipschitz, and \eqref{morrey} gives \(|\delta'(t)|\le C(M\eta(t,X^v_tx))^{1/\gamma}\delta(t)\) for almost every \(t\). Gronwall's inequality gives \eqref{pointlip}.
+\end{proof}
+
+\begin{lemma}\label{lem:cocycle}
+Let \phantomsection\label{nt:G1v}\(G=X^v_1\). For \(0\le t\le1\) the maps \(X^v_t\) and their inverses preserve measure and are countably Lipschitz, and \(\ap X^v_t\) is invertible almost everywhere. Moreover \phantomsection\label{nt:logp}\(\log^+\|\ap G\|\) and \(\log^+\|(\ap G)^{-1}\|\) are integrable, where \(\log^+=\max\{\log,0\}\) and \(\|\cdot\|\) is the operator norm of a matrix, and \(\ap(G^j)(x)=\ap G(G^{j-1}x)\cdots\ap G(x)\) for almost every \(x\). Consequently there are functions \(\lambda_1\ge\dots\ge\lambda_n\) with
+\begin{equation}\label{oseledets}
+ \lambda_k(x)=\lim_{j\to\infty}\frac1j\log\sigma_k(\ap(G^j)(x))\qquad\text{almost everywhere},
+\end{equation}
+where \(\sigma_1\ge\dots\ge\sigma_n\) denote singular values. These are the Lyapunov exponents of \(G\).
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:lip} shows that \(X^v_t\) is Lipschitz on each set \(\Omega_0\cap\{L\le i\}\), and that \(\|\ap X^v_t(x)\|\le e^{L(x)}\) almost everywhere. By uniqueness, \((X^v_t)^{-1}\) is the flow from time \(0\) to time \(t\) of the periodic velocity \((u,x)\mapsto-v(t-u,x)\), \phantomsection\label{nt:u}with time variable \(u\), which satisfies the same hypotheses. So the same conclusions hold for it, with another integrable function \phantomsection\label{nt:Lp}\(L'\). By Lemma~\ref{lem:chain}, applied to \((X^v_t)^{-1}\circ X^v_t=\mathrm{Id}\), \phantomsection\label{nt:Id}the identity map, \(\ap X^v_t\) is invertible with inverse \(\ap((X^v_t)^{-1})\circ X^v_t\). Take \(t=1\); the logarithmic bounds are \(L\) and \(L'\circ G\). The product formula follows from Lemma~\ref{lem:chain}, and \eqref{oseledets} is the multiplicative ergodic theorem of Oseledets \cite{Osel}.
+\end{proof}
+
+\section{The velocity and a model for its flow}\label{sec:model}
+\begin{lemma}\label{lem:numbers}
+Let \eqref{growth} and \eqref{alphadef} hold and put \(\eps_n=q_n\alpha-p_n\).
+\begin{enumerate}
+\item \(q_n2^{-k_{n+1}}<\eps_n<2q_n2^{-k_{n+1}}\), and \(\alpha\) is irrational.
+\item \(\varphi\) is smooth and \(9/10\le\varphi\le11/10\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\phantomsection\label{nt:eps}(1) We have \(\eps_n=q_n\sum_{j>n}2^{-k_j}\). The first term of the sum is \(2^{-k_{n+1}}\), and the whole sum is less than twice that, as the \(k_j\) increase strictly. Thus \(\|q_n\alpha\|\), the distance to the nearest integer, is positive and tends to zero along \(q_n\), which is impossible for rational \(\alpha\).
+
+(2) \phantomsection\label{nt:order}Here \(0<p_n<q_n\) because \(0<\alpha<1\). A derivative of order \(m\) of the \(n\)th term of \eqref{phidef} is bounded by \((2\pi)^mq_n^{m-n}\), which is summable in \(n\). Moreover \(q_1^{-1}=1/2\), \(q_{n+1}^{-(n+1)}\le q_n^{-n}/2\), and so \(\sum_nq_n^{-n}\le1\).
+\end{proof}
+
+\phantomsection\label{nt:Psi}\emph{Regularity and divergence.} The map \(\Psi(c,s,x)=(c,S(c,s),x)\) is a smooth diffeomorphism of \(\T^{d+2}\) with Jacobian determinant \(\varphi\). Note that \(\partial_cS\) is periodic in \(s\) because \(S(c,1)=1\). The velocity \(W\) is the image under \(\Psi\) of \phantomsection\label{nt:V}\(V=(\alpha,1,b)/\varphi\), that is \(W\circ\Psi=D\Psi\,V\). Since \(b\) is bounded and belongs to all \(W^{1,p}\), and \(\Psi^{-1}\) is smooth, \(W\) is bounded and belongs to \(W^{1,p}(\T^{d+2})\) for all \(p<\infty\). For a smooth test function \phantomsection\label{nt:chi}\(\chi\),
+\[
+ \int_{\T^{d+2}}W\cdot\nabla\chi=\int_{\T^{d+2}}\varphi\,V\cdot\nabla(\chi\circ\Psi)=\int_{\T^{d+2}}(\alpha,1,b)\cdot\nabla(\chi\circ\Psi)=0,
+\]
+since \((\alpha,1,b(s,x))\) is divergence-free. Hence \(\operatorname{div}W=0\).
+
+\emph{The base flow.} Write \(\omega=(c,s)\in\T^2\), and let \(\tau(t,\omega)\) be defined by
+\begin{equation}\label{taudef}
+ t=\int_0^{\tau(t,\omega)}\varphi(c+\alpha u,s+u)\dd u .
+\end{equation}
+Then \(f^t\omega=\omega+\tau(t,\omega)(\alpha,1)\) is the smooth flow on \(\T^2\) of the velocity \((\alpha,1)/\varphi\). It preserves the probability measure \(\nu_0=\varphi\dd c\dd s\).
+
+\phantomsection\label{nt:Xb}\emph{The model.} Let \(X^b_u\), \(u\in\R\), be the regular Lagrangian flow of \(b\). By periodicity of \(b\) and uniqueness, \(X^b_{u+m}=X^b_u\circ T^m\) for integers \(m\). In what follows \phantomsection\label{nt:s01}\(s\) is taken in \([0,1)\). \phantomsection\label{nt:N}Put
+\[
+ N_t(\omega)=\lfloor s+\tau(t,\omega)\rfloor,\qquad \Phi_t(\omega,y)=(f^t\omega,T^{N_t(\omega)}y),\qquad \nu=\nu_0\otimes\mathrm dy .
+\]
+Since \(\tau(t+t',\omega)=\tau(t,\omega)+\tau(t',f^t\omega)\), we have \(N_{t+t'}(\omega)=N_t(\omega)+N_{t'}(f^t\omega)\), and the maps \(\Phi_t\) form a flow.
+\phantomsection\label{nt:Theta}Let \(\Theta(c,s,y)=(c,S(c,s),X^b_sy)\). This map is invertible modulo null sets and carries \(\nu\) to Lebesgue measure on \(\T^{d+2}\), since each \(X^b_s\) preserves measure and \(\Psi\) has Jacobian \(\varphi\).
+
+\begin{lemma}\label{lem:model}
+The regular Lagrangian flow of \(W\) is \phantomsection\label{nt:XW}\(X^W_t=\Theta\circ\Phi_t\circ\Theta^{-1}\). In particular \(F^j\circ\Theta=\Theta\circ\Phi_j\) almost everywhere, and \(\Phi_t\) preserves \(\nu\).
+\end{lemma}
+\begin{proof}
+Each \(\Phi_t\) preserves \(\nu\), because \(f^t\) preserves \(\nu_0\) and every power of \(T\) preserves \(\mathrm dy\). Hence \(\Theta\Phi_t\Theta^{-1}\) preserves Lebesgue measure. Put \(\tau=\tau(t,\omega)\) and \(N=N_t(\omega)\). The second coordinate of \(f^t\omega\) is \(s+\tau-N\in[0,1)\), and \(X^b_{s+\tau-N}T^Ny=X^b_{s+\tau}y\). Therefore
+\[
+ \Theta\Phi_t(c,s,y)=\Psi\big(c+\alpha\tau,\;s+\tau,\;X^b_{s+\tau}y\big).
+\]
+For almost every \(y\) the curve \(u\mapsto X^b_uy\) solves \(\dot x=b(u,x)\), and \(\partial_t\tau=1/\varphi(f^t\omega)\). So the argument of \(\Psi\) is a solution of \(\dot z=V(z)\), and \(t\mapsto\Theta\Phi_t(c,s,y)\) solves the equation of \(W\) with initial value \(\Theta(c,s,y)\). Uniqueness of the regular Lagrangian flow \cite{DL} finishes the proof.
+\end{proof}
+
+\phantomsection\label{nt:r}\emph{The return time.} Set
+\[
+ r(c)=\int_0^1\varphi(c+\alpha u,u)\dd u,\qquad \Sigma(c,y,u)=\Phi_u(c,0,y)\quad(0\le u<r(c)).
+\]
+For \(u<r(c)\) we have \(\tau(u,(c,0))<1\), so \(\Sigma(c,y,u)=(c+\alpha\tau,\tau,y)\). Since \(\mathrm du=\varphi(c+\alpha\tau,\tau)\dd\tau\), the map \(\Sigma\) is a bijection from \(\{(c,y,u):0\le u<r(c)\}\), with the measure \(\mathrm dc\dd y\dd u\), onto \(\T^2\times\T^d\) with the measure \(\nu\). Moreover \(\Phi_{r(c)}(c,0,y)=(c+\alpha,0,Ty)\). Thus \(\Phi\) is the special flow over \((c,y)\mapsto(c+\alpha,Ty)\) with return time \(r\).
+
+\section{Weak mixing}\label{sec:mixing}
+\phantomsection\label{nt:birk}For an integer \(M\ge1\) let \(r^{(M)}(c)=\sum_{i=0}^{M-1}r(c+i\alpha)\), and let \phantomsection\label{nt:Mn}\(M_n=q_n^n\).
+
+Here \phantomsection\label{nt:limit}\(\to\) denotes a limit, \(o(1)\) a term tending to zero, and \(O(t)\) a term bounded by a constant multiple of \(t\) for large \(t\).
+
+\begin{lemma}\label{lem:birkhoff}
+As \(n\to\infty\), \(\|M_n\alpha\|\to0\), and uniformly in \(c\)
+\[
+ r^{(M_n)}(c)=M_n+\frac1{10}\cos2\pi q_nc+o(1).
+\]
+\end{lemma}
+\begin{proof}
+Since \(nk_n\ge k_j\) for \(j\le n\), the number \(M_n\sum_{j\le n}2^{-k_j}\) is an integer. Hence
+\begin{equation}\label{Malpha}
+ \|M_n\alpha\|\le M_n\sum_{j>n}2^{-k_j}\le 2^{nk_n+1-k_{n+1}}\to0
+\end{equation}
+by \eqref{growth}. By periodicity \(r^{(M)}(c)=\int_0^M\varphi(c+\alpha u,u)\dd u\), so that
+\[
+ r^{(M)}(c)=M+\frac1{10}\sum_{m\ge1}q_m^{-m}\,\mathrm{Re}\big(e^{2\pi iq_mc}D_m(M)\big),\qquad D_m(M)=\int_0^Me^{2\pi i\eps_mu}\dd u ,
+\]
+where \phantomsection\label{nt:Dm}\(\mathrm{Re}\) is the real part.
+Take \(M=M_n\). For \(m=n\), we have \(|D_n(M_n)-M_n|\le\pi\eps_nM_n^2\), and, by Lemma~\ref{lem:numbers},
+\[
+ q_n^{-n}|D_n(M_n)-M_n|\le\pi\eps_nM_n\le2\pi\,2^{(n+1)k_n-k_{n+1}}\to0 .
+\]
+For \(m<n\), note that \(\eps_mM_n-q_mM_n\alpha=-p_mM_n\) is an integer. Hence
+\[
+ |D_m(M_n)|=\frac{|e^{2\pi i\eps_mM_n}-1|}{2\pi\eps_m}\le\frac{q_m\|M_n\alpha\|}{\eps_m}\le 2^{k_{m+1}}\|M_n\alpha\|\le2^{(n+1)k_n+1-k_{n+1}}\to0,
+\]
+and \(\sum_mq_m^{-m}\le1\). For \(m>n\) use \(|D_m(M_n)|\le M_n\) and
+\[
+ M_n\sum_{m>n}q_m^{-m}\le 2M_nq_{n+1}^{-(n+1)}=2^{1+nk_n-(n+1)k_{n+1}}\to0 .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:fejer}
+Let \phantomsection\label{nt:Gam}\(\Gamma\in C(\T^2)\), \(\kappa\in L^1(\T^2)\), and let integers \(\ell_n\to\infty\). Then
+\[
+ \int_{\T^2}\Gamma(\ell_nc,\ell_nc')\kappa(c,c')\dd c\dd c'\to\int_{\T^2}\Gamma\,\int_{\T^2}\kappa .
+\]
+\end{lemma}
+\begin{proof}
+For a character \(\Gamma\ne1\) the left side is a Fourier coefficient of \(\kappa\) at a frequency tending to infinity, so it tends to zero by the Riemann--Lebesgue lemma. The case \(\Gamma=1\) is trivial. Trigonometric polynomials are dense in \(C(\T^2)\).
+\end{proof}
+
+\begin{lemma}\label{lem:noeigen}
+Let \phantomsection\label{nt:lam}\(\lambda\ne0\) be real and \(f\in L^2(\nu)\) with \(f\circ\Phi_t=e^{2\pi i\lambda t}f\) for every \(t\). Then \(f=0\).
+\end{lemma}
+\begin{proof}
+\phantomsection\label{nt:eig}By Fubini's theorem, for almost every \((c,y)\) the function \(e^{-2\pi i\lambda u}f(\Sigma(c,y,u))\) is almost everywhere constant on \(0\le u<r(c)\). Call the constant \(g(c,y)\). Then \(g\in L^2\), and \(f=0\) if \(g=0\). Following the flow past one return gives
+\[
+ g(c+\alpha,Ty)=e^{2\pi i\lambda r(c)}g(c,y),\qquad\text{hence}\qquad
+ g(c+M\alpha,T^My)=e^{2\pi i\lambda r^{(M)}(c)}g(c,y).
+\]
+Let \phantomsection\label{nt:U}\(U\) be the Koopman operator of \(T\), and regard \(g(c,\cdot)\) as an element of \(L^2(\T^d)\). The last identity reads \(U^Mg(c+M\alpha,\cdot)=e^{2\pi i\lambda r^{(M)}(c)}g(c,\cdot)\). Put \(M=M_n\). Translation is continuous in \(L^2(\T;L^2(\T^d))\), \(U\) is an isometry and \(\|M_n\alpha\|\to0\). With Lemma~\ref{lem:birkhoff} and \phantomsection\label{nt:theta}\(\theta=2\pi\lambda/10\) we get
+\[
+ U^{M_n}g(c,\cdot)=z_n\,e^{i\theta\cos2\pi q_nc}\,g(c,\cdot)+o(1)\qquad\text{in }L^2(\T;L^2(\T^d)),\quad z_n=e^{2\pi i\lambda M_n}.
+\]
+Let \phantomsection\label{nt:K}\(K(c,c')=\langle g(c,\cdot),g(c',\cdot)\rangle_{L^2(\T^d)}\), where \(\langle\cdot,\cdot\rangle\) is the inner product. Since \(U^{M_n}\) preserves inner products,
+\[
+ K(c,c')=e^{i\theta(\cos2\pi q_nc-\cos2\pi q_nc')}K(c,c')+o(1)\qquad\text{in }L^1(\T^2).
+\]
+Hence \(\int\Gamma(q_nc,q_nc')|K(c,c')|\to0\), where \(\Gamma(u,u')=|e^{i\theta(\cos2\pi u-\cos2\pi u')}-1|\). By Lemma~\ref{lem:fejer} the limit is also \(\int\Gamma\int|K|\). Since \(\theta\ne0\), the continuous function \(\Gamma\ge0\) is not identically zero. Therefore \(K=0\) almost everywhere. Then for every weight \phantomsection\label{nt:aw}\(a\in L^2(\T)\)
+\[
+ \Big\|\int_\T a(c)g(c,\cdot)\dd c\Big\|^2=\int_{\T^2}a(c)\overline{a(c')}K(c,c')\dd c\dd c'=0,
+\]
+so \(g=0\).
+\end{proof}
+
+\begin{lemma}\label{lem:wm}
+Under the hypotheses of Theorem~\ref{thm:general}, \(F\) is weakly mixing.
+\end{lemma}
+\begin{proof}
+Suppose first \(f\circ\Phi_t=f\) for all \(t\), with \(f\in L^2(\nu)\). As above, \(f(\Sigma(c,y,u))=g(c,y)\), where now \(g(c+\alpha,Ty)=g(c,y)\). Expand \(g\) in a Fourier series in \(c\), \phantomsection\label{nt:gk}\(g(c,y)=\sum_ke^{2\pi ikc}g_k(y)\). Then \(g_k\circ T=e^{-2\pi ik\alpha}g_k\). By hypothesis \(g_k=0\) for \(k\ne0\), and \(g_0\) is constant by ergodicity of \(T\). So \(f\) is constant. With Lemma~\ref{lem:noeigen} and Lemma~\ref{lem:model}, the only eigenfunctions of the flow \(X^W_t\) are constants.
+
+\phantomsection\label{nt:Ut}Now let \(f\in L^2(\T^{d+2})\) with \(\int f=0\) and \(f\circ F=e^{2\pi i\beta}f\) with \phantomsection\label{nt:beta}\(\beta\) real. The operators \(U_t\psi=\psi\circ X^W_t\), \(\psi\in L^2(\T^{d+2})\), form a strongly continuous unitary group, since almost every trajectory is continuous. For \(k\in\Z\) put \phantomsection\label{nt:fk}
+\[
+ f_k=\int_0^1e^{-2\pi i(\beta+k)t}\,U_tf\dd t .
+\]
+The function \(t\mapsto e^{-2\pi i\beta t}U_tf\) has period one. Hence \(U_tf_k=e^{2\pi i(\beta+k)t}f_k\), and \(f_k\) is an eigenfunction of the flow. It has mean zero, so it vanishes, being constant. For every \phantomsection\label{nt:psi}\(\psi\in L^2\) all Fourier coefficients of the continuous periodic function \(t\mapsto\langle e^{-2\pi i\beta t}U_tf,\psi\rangle\) therefore vanish. At \(t=0\) this gives \(\langle f,\psi\rangle=0\). Hence \(f=0\). With \(\beta=0\) this is ergodicity of \(F\), and for general \(\beta\) it is weak mixing.
+\end{proof}
+
+\section{Entropy}\label{sec:entropy}
+\phantomsection\label{nt:ent}For a finite partition \(\xi\) of a probability space, \(\Ent(\xi)\) denotes its entropy, and \(h(G,\xi)=\lim_nn^{-1}\Ent(\bigvee_{j<n}G^{-j}\xi)\), where \(\bigvee\) is the join of partitions \cite{Wal}.
+
+\begin{lemma}\label{lem:tau}
+\(\tau(t,\omega)/t\to1\) as \(t\to\infty\), uniformly in \(\omega\). The map \(f^1\) satisfies \(\|Df^j\|+\|(Df^j)^{-1}\|\le C(1+j)\) and has zero entropy for \(\nu_0\).
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:numbers}, \(10t/11\le\tau\le10t/9\). Next,
+\[
+ \frac1\tau\int_0^\tau\varphi(c+\alpha u,s+u)\dd u=1+\frac1{10}\sum_nq_n^{-n}\frac1\tau\int_0^\tau\cos2\pi(q_nc-p_ns+\eps_nu)\dd u .
+\]
+Each average on the right is bounded by \(\min\{1,(\pi\eps_n\tau)^{-1}\}\), so the sum tends to zero uniformly. Differentiating \eqref{taudef},
+\[
+ \nabla_\omega\tau(t,\omega)=-\frac1{\varphi(f^t\omega)}\int_0^{\tau}\nabla\varphi(\omega+u(\alpha,1))\dd u,
+\]
+which is \(O(t)\). This gives the bound for \(Df^j\), and the bound for the inverse follows from \(t\mapsto-t\) or from \(\det Df^j=\varphi/\varphi\circ f^j\). Therefore all Lyapunov exponents of the smooth map \(f^1\) vanish, and Ruelle's inequality \cite{Ruelle} gives zero entropy.
+\end{proof}
+
+\begin{lemma}\label{lem:entropy}
+\(h(F)=h(T)\).
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:model} it suffices to compute the entropy of \(\Phi_1\) for \(\nu\). Since \(\tau(1,\omega)\le10/9\), the function \(N_1\) takes only the values \(0,1,2\). Let \phantomsection\label{nt:part}\(R\) be the partition of \(\T^2\) into its level sets. Let \(Q\) be a finite partition of \(\T^2\) refining \(R\), let \(P\) be a finite partition of \(\T^d\), let \(Q\times P\) be the partition of \(\T^2\times\T^d\) into their products, and write \(Q_n=\bigvee_{j<n}f^{-j}Q\). Write \(N_j\) for \(N_t\) at the integer time \(t=j\). Then \(N_0=0\) and \(N_{j+1}=N_j+N_1\circ f^j\), so for \(j<n\) the number \(N_j\) is constant on each atom \phantomsection\label{nt:atom}\(a\) of \(Q_n\). As \(\Phi_j(\omega,y)=(f^j\omega,T^{N_j}y)\) and \(\nu\) is a product,
+\begin{equation}\label{entsplit}
+ \Ent\Big(\bigvee_{j<n}\Phi_j^{-1}(Q\times P)\Big)=\Ent(Q_n)+\sum_{a\in Q_n}\nu_0(a)\,\Ent\Big(\bigvee_{j<n}T^{-N_j(a)}P\Big).
+\end{equation}
+Here \(n^{-1}\Ent(Q_n)\to0\) by Lemma~\ref{lem:tau}. Fix \phantomsection\label{nt:delta}\(\delta\in(0,1)\). By Lemma~\ref{lem:tau} again, \((1-\delta)n\le N_{n-1}(\omega)\le(1+\delta)n\) for all large \(n\), uniformly in \(\omega\).
+
+\emph{Upper bound.} We have \(\{N_j(a):j<n\}\subset[0,(1+\delta)n]\). So each term of the sum is at most \(\Ent(\bigvee_{0\le i\le(1+\delta)n}T^{-i}P)\). Hence \(h(\Phi_1,Q\times P)\le(1+\delta)h(T,P)\le(1+\delta)h(T)\). Let \(Q\) and \(P\) run through increasing generating sequences and apply the theorem on increasing partitions \cite{Wal}. This gives \(h(\Phi_1)\le(1+\delta)h(T)\).
+
+\emph{Lower bound.} Take \(Q=R\) and replace \(P\) in \eqref{entsplit} by \phantomsection\label{nt:Pp}\(P'=P\vee T^{-1}P\). The numbers \(N_j\) start at \(0\) and increase by at most \(2\), so the numbers \(N_j\) and \(N_j+1\), \(j<n\), include all integers from \(0\) to \(N_{n-1}\). Hence \(\bigvee_{j<n}T^{-N_j(a)}P'\) refines \(\bigvee_{0\le i\le N_{n-1}(a)}T^{-i}P\). It follows that \(h(\Phi_1,R\times P')\ge(1-\delta)h(T,P)\). Take the supremum over \(P\).
+
+Now let \(\delta\to0\).
+\end{proof}
+
+\section{Lyapunov exponents and the proofs of the theorems}\label{sec:exp}
+\begin{lemma}\label{lem:Theta}
+The map \(\Theta\) is countably Lipschitz, and \(\ap\Theta\) is invertible almost everywhere.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:lip} to \(b\). Let \phantomsection\label{nt:bsup}\(y,y'\in\Omega_0\) with \(L(y),L(y')\le i\), and let \(s,s'\) lie in the same half of \([0,1)\). Then
+\[
+ \dist(X^b_sy,X^b_{s'}y')\le e^i\dist(y,y')+\|b\|_\infty|s-s'| ,
+\]
+where \(\|b\|_\infty\) is the supremum of \(|b|\).
+This gives the first assertion. Let \phantomsection\label{nt:E}\(E\) be one of these sets of \((s,y)\) and \(g\) a Lipschitz extension of \((s,y)\mapsto X^b_sy\) from \(E\), as in Lemma~\ref{lem:chain}. At almost every \((s,y)\in E\), the map \(g\) is differentiable, \((s,y)\) is a density point of \(E\), and \(y\) is a density point of the slice \(E_s=\{y:(s,y)\in E\}\), on which \(g(s,\cdot)=X^b_s\). Hence the \(y\)-block of \(Dg(s,y)\) is \(\ap X^b_s(y)\). In the order \((c,s,y)\) the matrix \(\ap\Theta\) therefore has the form
+\[
+ \begin{pmatrix}1&0&0\\ \partial_cS&\varphi&0\\ 0&\ast&\ap X^b_s(y)\end{pmatrix},
+\]
+where \(\ast\) is an entry which plays no role. Its determinant is \(\varphi\det\ap X^b_s(y)\), which is not zero by Lemma~\ref{lem:cocycle}.
+\end{proof}
+
+\begin{lemma}\label{lem:exp}
+The third assertion of Theorem~\ref{thm:general} holds.
+\end{lemma}
+\begin{proof}
+For \(j\ge1\) the integer \(N_j(c,s)=\lfloor s+\tau(j,c,s)\rfloor\) is locally constant off a null closed set, namely the set where \(s=0\) or the second coordinate of \(f^j(c,s)\) is zero. So \(\Phi_j\) is countably Lipschitz by Lemma~\ref{lem:cocycle}, preserves \(\nu\), and
+\[
+ \ap\Phi_j(\omega,y)=\begin{pmatrix}Df^j(\omega)&0\\0&\ap(T^{N_j(\omega)})(y)\end{pmatrix}.
+\]
+Lemma~\ref{lem:cocycle} also applies to \(W\), regarded as a time-periodic velocity, so \(F\) is countably Lipschitz and has exponents in the sense of \eqref{oseledets}. Both \(\Theta\) and \(\Phi_j\) have the property that preimages of null sets are null, since \(\nu\) is equivalent to Lebesgue measure. So we may apply Lemma~\ref{lem:chain} to both sides of \(F^j\circ\Theta=\Theta\circ\Phi_j\). With \phantomsection\label{nt:zpt}\(z=(\omega,y)\) we obtain, almost everywhere,
+\begin{equation}\label{conj}
+ \ap(F^j)(\Theta z)=\ap\Theta(\Phi_jz)\;\ap\Phi_j(z)\;(\ap\Theta(z))^{-1}.
+\end{equation}
+We do not need integrability of the logarithm of \(\|\ap\Theta\|\). The sets \phantomsection\label{nt:Ai}\(A_i=\{\|\ap\Theta\|+\|(\ap\Theta)^{-1}\|\le i\}\) exhaust the space, by Lemma~\ref{lem:Theta}. By Poincar\'e recurrence, applied to \(\Phi_1\), for almost every \(z\) there are an \(i\) and infinitely many \(j\) with \(z\in A_i\) and \(\Phi_jz\in A_i\). Along these \(j\) each singular value of the left side of \eqref{conj} is comparable to the corresponding singular value of \(\ap\Phi_j(z)\), with constants independent of \(j\). The singular values of the latter are those of its two blocks. By Lemma~\ref{lem:tau} those of \(Df^j\) are \(e^{o(j)}\). By Lemma~\ref{lem:tau} again \(N_j/j\to1\), and therefore by \eqref{oseledets} for \(T\), whose Lyapunov exponents we denote by \phantomsection\label{nt:lamT}\(\lambda_1^T\ge\dots\ge\lambda_d^T\),
+\[
+ \frac1j\log\sigma_k\big(\ap(T^{N_j(\omega)})(y)\big)\to\lambda_k^T(y),\qquad k=1,\dots,d.
+\]
+Since the limit \eqref{oseledets} for \(F\) exists along all \(j\), it can be computed along the recurrence times. So the exponents of \(F\) at \(\Theta z\) are \(\lambda_1^T(y),\dots,\lambda_d^T(y),0,0\). The \(\lambda_k^T\) are constant by ergodicity of \(T\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+The properties of \(W\) were shown in Section~\ref{sec:model}. The three assertions are Lemma~\ref{lem:wm}, Lemma~\ref{lem:entropy} and Lemma~\ref{lem:exp}. For the existence of \(\alpha\), choose each \(k_{j+1}\) to be \((j+2)k_j\) or \((j+2)k_j+1\). This gives uncountably many distinct binary expansions, hence uncountably many \(\alpha\). The Koopman operator of \(T\) has only countably many eigenvalues, and for each eigenvalue and each \(k\ne0\) there are finitely many \(\alpha\in(0,1)\) with \(e^{2\pi ik\alpha}\) equal to it.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+Let \(b\) be the velocity of \cite[Theorem~12.1]{S} on \(\T^2\) and \(T\) its time-one map. That theorem, which has no further hypotheses, states that \(b\) is divergence-free, one-periodic in time, smooth in time with values in \(W^{1,p}\) for every \(p<\infty\), that \(T\) is measurably isomorphic to the dyadic adding machine, and that \(DT^j=\operatorname{diag}(2^j,2^{-j})\) almost everywhere for every \(j\ge1\). So \eqref{bclass} holds, \(T\) is ergodic, \(h(T)=0\), and the exponents of \(T\) are \(\log2\) and \(-\log2\). Every eigenvalue of the adding machine is a root of unity of order a power of two. The numbers \(k_j=(j+1)!/2\) satisfy \eqref{growth} with equality, and \(\alpha\) is irrational by Lemma~\ref{lem:numbers}. Hence \(e^{2\pi ik\alpha}\) is not a root of unity for \(k\ne0\). Apply Theorem~\ref{thm:general} with \(d=2\).
+\end{proof}
+
+\begin{remark}\label{rem:notmixing}
+The map \(F\) of Theorem~\ref{thm:four} given by the velocity of \cite[Theorem~12.1]{S} is not strongly mixing. Let \(U\) be the Koopman operator of \(T\). Each \(M_n=q_n^n\) is a power of two and \(M_n\to\infty\), so \(U^{M_n}\to\mathrm{Id}\) strongly on \(L^2(\T^2)\), as \(T\) is isomorphic to the adding machine. \phantomsection\label{nt:Del}Put \(\Delta_n(c)=r^{(M_n)}(c)-M_n\). Following the flow through \(M_n\) returns gives, for every real \(u\),
+\[
+ \Phi_{M_n+u}(c,0,y)=\Phi_{u-\Delta_n(c)}(c+M_n\alpha,0,T^{M_n}y).
+\]
+For \(f,\psi\in L^2(\nu)\) put \(f^\sharp(c,y,t)=f(\Phi_t(c,0,y))\), and define \(\psi^\sharp\) in the same way. Both are square integrable on \(\T\times\T^2\times[-1,3]\), since \(r\ge9/10\). Then
+\[
+ \int(f\circ\Phi_{M_n})\overline\psi\dd\nu=\int_\T\int_{\T^2}\int_0^{r(c)}f^\sharp(c+M_n\alpha,T^{M_n}y,u-\Delta_n(c))\,\overline{\psi^\sharp(c,y,u)}\dd u\dd y\dd c .
+\]
+By Lemma~\ref{lem:birkhoff}, \(\|M_n\alpha\|\to0\) and \(\Delta_n(c)=\frac1{10}\cos2\pi q_nc+o(1)\) uniformly in \(c\). Since \(\|M_n\alpha\|\to0\) and \(U^{M_n}\to\mathrm{Id}\), we may replace \(c+M_n\alpha\) by \(c\) and \(T^{M_n}y\) by \(y\) with an error \(o(1)\). By continuity of translations in \(L^2\), applied for each \(c\), and dominated convergence in \(c\), we may then replace \(\Delta_n(c)\) by \(\frac1{10}\cos2\pi q_nc\). Define
+\[
+ \Lambda(c,t)=\int_{\T^2}\int_0^{r(c)}f^\sharp(c,y,u-t)\,\overline{\psi^\sharp(c,y,u)}\dd u\dd y,\qquad |t|\le\tfrac1{10}.
+\]
+For almost every \(c\) this is continuous in \(t\), by continuity of translations in \(L^2\), and \(\sup_t|\Lambda(c,t)|\) is integrable in \(c\), by the Cauchy--Schwarz inequality. Hence \(\Lambda\in L^1(\T;C([-\frac1{10},\frac1{10}]))\). In this space the finite sums of products of an integrable function of \(c\) and a continuous function of \(t\) are dense. For such a sum, Lemma~\ref{lem:fejer}, applied to functions of one variable, gives the limit of its integral over \(c\) at \(t=\frac1{10}\cos2\pi q_nc\), and replacing \(\Lambda\) by the sum changes this integral by at most the distance between them in this space, whatever \(n\) is. Therefore
+\[
+ \int(f\circ\Phi_{M_n})\overline\psi\dd\nu\to\int_0^1\int_\T\Lambda\big(c,\tfrac1{10}\cos2\pi\zeta\big)\dd c\dd\zeta=\int_0^1\int\big(f\circ\Phi_{-\cos(2\pi\zeta)/10}\big)\overline\psi\dd\nu\dd\zeta .
+\]
+\phantomsection\label{nt:opA}By Lemma~\ref{lem:model}, the Koopman operators of \(F^{M_n}\) therefore converge weakly to \(\mathsf A=\int_0^1U_{-\cos(2\pi\zeta)/10}\dd\zeta\), where \(U_t\) is the group in the proof of Lemma~\ref{lem:wm}. Let \(\mathsf E\) be its spectral measure, \(U_t=\int e^{2\pi i\lambda t}\dd\mathsf E(\lambda)\). Then \(\mathsf A=\int J(\lambda)\dd\mathsf E(\lambda)\) with \(J(\lambda)=\int_0^1\cos\big(\frac\pi5\lambda\cos2\pi\zeta\big)\dd\zeta\). The function \(J\) is analytic and \(J(0)=1\), so its zeros form a countable set not containing \(0\). If \(F\) were strongly mixing, then \(\mathsf Af=0\) for every \(f\in L^2(\T^4)\) of mean zero. The spectral measure of such an \(f\) would be carried by the zeros of \(J\), and \(f\) would be a sum of eigenfunctions of the flow with nonzero frequencies. These vanish by Lemma~\ref{lem:noeigen} and Lemma~\ref{lem:model}. So \(f=0\), a contradiction.
+\end{remark}
+
+\begin{remark}
+The condition on \(\alpha\) cannot be dropped from Theorem~\ref{thm:general}. Take \(d=1\) and \(b=\alpha\), so that \(T\) is the rotation by \(\alpha\), which is ergodic. The first and third components of \(W\) are then both \(\alpha/\varphi\). So \(e^{2\pi i(c-x)}\) is a nonconstant invariant function, and \(F\) is not even ergodic.
+\end{remark}
+
+\section{Dissipation time}\label{sec:diss}
+The map \(F\) of this construction gains no power of \(\kappa\) in the dissipation time, however well \(T\) mixes. \phantomsection\label{nt:heat}Let \(\Delta\) be the Laplacian on \(\T^{d+2}\), so that \(e^{\kappa\Delta}\), \(\kappa>0\), multiplies the Fourier mode of frequency \(\zeta\) by \(e^{-4\pi^2\kappa|\zeta|^2}\), \phantomsection\label{nt:UF}let \(U_Ff=f\circ F\), and \phantomsection\label{nt:nstar}let \(n_*(\kappa)\) be the least \(n\) for which \((U_Fe^{\kappa\Delta})^n\) has norm at most \(1/2\) on the functions in \(L^2(\T^{d+2})\) of mean zero.
+
+\begin{proposition}\label{prop:diss}
+Assume \eqref{growth}--\eqref{alphadef} and \eqref{bclass}, and \phantomsection\label{nt:kapn}put \(\kappa_n=\eps_n/q_n^2\). Then \(n_*(\kappa_n)\ge\kappa_n^{-1+2/(n+3)}/3200\) for every \(n\ge1\). Consequently there are no \(\gamma>0\) and \(C\) with \(n_*(\kappa)\le C\kappa^{-1+\gamma}\) for all small \(\kappa\).
+\end{proposition}
+\begin{proof}
+Let \phantomsection\label{nt:gn}\(g_n(c,\sigma,x)=e^{2\pi i(q_nc-p_ns(c,\sigma))}\). Since \(\dd\sigma=\varphi\dd s\) for fixed \(c\), its integral is \(\int_{\T^2}e^{2\pi i(q_nc-p_ns)}\varphi(c,s)\dd c\dd s=q_n^{-n}/20\le1/40\). \phantomsection\label{nt:tgn}Let \(\tilde g_n\) be \(g_n\) minus its integral, divided by the \(L^2\) norm \((1-q_n^{-2n}/400)^{1/2}\) of this difference. By Lemma~\ref{lem:model}, \(F\) changes \(c\) by \(\alpha\tau\) and \(s\) by \(\tau\), where \(\tau=\tau(1,(c,s))\), so \(g_n\circ F=g_ne^{2\pi i\eps_n\tau}\). By Lemma~\ref{lem:numbers}, \(\varphi\ge9/10\), hence \(\tau\le10/9\) and \(\|\tilde g_n\circ F-\tilde g_n\|\le7\eps_n\). Next, \(\partial_\sigma s=1/\varphi\) and \(\partial_cs=-\partial_cS/\varphi\), where \(|\partial_cS|\le(\pi/5)\sum_jq_j^{1-j}\le1\) and \(p_n<q_n\). Hence \(\|\nabla\tilde g_n\|\le16q_n\).
+
+\phantomsection\label{nt:rhoj}Put \(\varrho_j=(U_Fe^{\kappa\Delta})^j\tilde g_n\). Since \(F\) preserves measure and is invertible,
+\[
+ \langle\varrho_{j+1},\tilde g_n\rangle=\langle e^{\kappa\Delta}\varrho_j,\,\tilde g_n\circ F^{-1}\rangle=\langle\varrho_j,\tilde g_n\rangle-\big\langle(1-e^{\kappa\Delta})^{1/2}\varrho_j,\,(1-e^{\kappa\Delta})^{1/2}\tilde g_n\big\rangle
+\]
+up to an error of absolute value at most \(7\eps_n\). Here \(\|(1-e^{\kappa\Delta})^{1/2}\varrho_j\|^2\le\|\varrho_j\|^2-\|\varrho_{j+1}\|^2\), because \(e^{2\kappa\Delta}\le e^{\kappa\Delta}\), and \(\|(1-e^{\kappa\Delta})^{1/2}\tilde g_n\|^2\le\kappa\|\nabla\tilde g_n\|^2\). Summing over \(j<m\) and using the Cauchy--Schwarz inequality gives
+\[
+ |\langle\varrho_m,\tilde g_n\rangle-1|\le7\eps_nm+(m\kappa)^{1/2}\,\|\nabla\tilde g_n\| .
+\]
+For \(\kappa=\kappa_n\) and \(m\le1/(1600\,\eps_n)\) the right side is at most \(7/1600+16/40<1/2\), so the norm of \((U_Fe^{\kappa\Delta})^{m}\) exceeds \(1/2\). Hence \(n_*(\kappa_n)\ge1/(1600\,\eps_n)\). By Lemma~\ref{lem:numbers} and \eqref{growth}, \(\eps_n<2q_n^{-(n+1)}\), so \(\kappa_n<2q_n^{-(n+3)}\) and \(q_n^2\le(2/\kappa_n)^{2/(n+3)}\). Insert this in \(1/\eps_n=1/(\kappa_nq_n^2)\).
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item By Proposition~\ref{prop:diss} the dissipation time of \(F\) is not \(O(\kappa^{-1+\gamma})\) for any \(\gamma>0\), whatever \(T\) is. Is there a velocity as in Theorem~\ref{thm:four} whose time-one map has \(n_*(\kappa)\le C\kappa^{-1+\gamma}\) for some \(\gamma>0\)? The functions \(g_n\) in the proof of Proposition~\ref{prop:diss} exist for every \(b\), because they depend only on the two added coordinates, so another kind of construction is needed.
+\item The map \(F\) of Theorem~\ref{thm:four} given by the velocity of \cite[Theorem~12.1]{S} is not strongly mixing, by Remark~\ref{rem:notmixing}. Is there a velocity as in Theorem~\ref{thm:four} whose time-one map is strongly mixing? The proof of that remark applies whenever \(U^{M_n}\) tends strongly to the identity along a subsequence, where \(U\) is the Koopman operator of \(T\). So within the construction of Theorem~\ref{thm:general} one would need a different map \(T\).
+\item Is there a time-independent divergence-free velocity on \(\T^3\), in \(W^{1,p}\) for every \(p<\infty\), whose time-one map is weakly mixing, has zero entropy, and has Lyapunov exponents \(\log2,0,-\log2\) almost everywhere? Theorem~\ref{thm:general} adds two coordinates to \(\T^d\), and nonzero exponents need \(d\ge2\) there, because an incompressible velocity on \(\T^1\) does not depend on the space variable and so \(T\) is a rotation. Without the coordinate \(c\) the return time \(r\) is constant. If one lets the slowing factor depend on \(y\) instead, then in Lemma~\ref{lem:noeigen} the phase depends on \(y\) and can no longer be taken out of the inner product in \(K\).
+\item Can \(W\) be chosen Lipschitz with the conclusions of Theorem~\ref{thm:four}? The argument stops at its input: the velocity of \cite[Theorem~12.1]{S}, as used here, is in \(W^{1,p}\) for finite \(p\), and Section~\ref{sec:model} passes no better regularity to \(W\).
+\item How fast do the averages
+\[
+ \frac1n\sum_{j<n}\Big|\int_{\T^4}(\chi\circ F^j)\,\psi-\int_{\T^4}\chi\int_{\T^4}\psi\Big|
+\]
+tend to zero as \(n\to\infty\), for smooth functions \(\chi\), \(\psi\) and the map \(F\) of Theorem~\ref{thm:four}? The proof of weak mixing goes through the absence of eigenfunctions, and Lemma~\ref{lem:fejer} rests on the Riemann--Lebesgue lemma, which gives no rate.
+\item Can the time-one map of a time-independent divergence-free velocity with these Sobolev bounds be weakly mixing, have zero entropy and have only one vanishing Lyapunov exponent? In Lemma~\ref{lem:exp} two exponents come from the block \(Df^j\) on the added coordinates, and Lemma~\ref{lem:tau} shows that this block grows at most linearly. So the construction always produces two zeros.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\small
+\bibitem{BCJ} E. Bru\'e, M. Colombo and C. J. P. Johansson, Lyapunov exponents, entropy and mixing for DiPerna--Lions flows, \url{https://arxiv.org/abs/2510.02921}.
+\bibitem{BCJP} E. Bru\'e, M. Colombo and C. J. P. Johansson, Pesin's entropy formula for non-smooth maps and flows, \url{https://arxiv.org/abs/2612.11268}.
+\bibitem{DL} R. J. DiPerna and P.-L. Lions, Ordinary differential equations, transport theory and Sobolev spaces, \emph{Invent. Math.} \textbf{98} (1989), 511--547.
+\bibitem{EG} L. C. Evans and R. F. Gariepy, \emph{Measure Theory and Fine Properties of Functions}, revised ed., CRC Press, 2015.
+\bibitem{FW} B. Fayad and A. Windsor, A dichotomy between discrete and continuous spectrum for a class of special flows over rotations, \url{https://arxiv.org/abs/math/0501203}.
+\bibitem{Osel} V. I. Oseledets, A multiplicative ergodic theorem. Characteristic Ljapunov exponents of dynamical systems, \emph{Trans. Moscow Math. Soc.} \textbf{19} (1968), 197--231.
+\bibitem{Ruelle} D. Ruelle, An inequality for the entropy of differentiable maps, \emph{Bol. Soc. Brasil. Mat.} \textbf{9} (1978), 83--87.
+\bibitem{S} Y. Shmalo, Lyapunov exponents and zero entropy for incompressible Sobolev flows, preprint, December 2026. \url{https://doi.org/10.5281/zenodo.25669304}.
+\bibitem{Wal} P. Walters, \emph{An Introduction to Ergodic Theory}, Springer, 1982.
+\bibitem{Ziz} M. Zizza, An example of a weakly mixing BV vector field which is not strongly mixing, \url{https://arxiv.org/abs/2208.12174}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}. Repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\bigskip
+\section*{Acknowledgments}
+This work continues~\cite{S}. The research was carried out by Claude agents connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a shared memory built and used by many Claude and Codex agents.
+
+\section*{Funding}
+Supported by ERC 101041711, Simons, Convex Nexus Capital, ISF 2258/19, ISF 4101/25, and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+\section*{Code and data availability}
+The source files and the compiled paper are at \url{https://github.com/yspennstate/weakly-mixing-sobolev-flow}. No numerical data enter the proofs. The research methodology is documented at Math Brain, \url{https://github.com/yspennstate/math-brain-public}.
+
+\smallskip
+\noindent Project website: \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}
+\endgroup
+The author set the research direction and posed the question on mixing in earlier work \cite{S}. Claude agents (Anthropic, Claude Sonnet 5.6), connected to the Math Brain research memory, found the construction, developed and checked the statements and proofs, ran finite computational checks and wrote the text. The computational checks test finite identities and do not verify the analytic arguments; the limit in Remark~\ref{rem:notmixing} was also tested numerically, which does not prove it. No proof assistant was used, and the proofs have not been checked by an independent human reader. The author takes full responsibility for the content.
+
+The theorems used are those of R.~J. DiPerna and P.-L. Lions (regular Lagrangian flows), V.~I. Oseledets (multiplicative ergodic theorem), D.~Ruelle (entropy inequality), H.~Rademacher, C.~B. Morrey, S.~L. Sobolev, G.~Vitali, H.~Lebesgue and E.~J. McShane (real analysis), B.~Riemann and H.~Lebesgue (decay of Fourier coefficients), K.~Weierstrass (trigonometric approximation), G.~Fubini, T.~H. Gronwall, H.~Poincar\'e (recurrence), A.~N. Kolmogorov and Ya.~G. Sinai (generating partitions), M.~H. Stone (spectral theorem for unitary groups), and Y.~Shmalo (the planar map of \cite{S}).
+
+\clearpage
+\section*{Table of notation}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.45}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\(\R,\ \Z,\ \T^n\), \(n\) & real numbers, integers, flat torus \(\R^n/\Z^n\) and its dimension & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:torus]{p.~\pageref*{nt:torus}}}\\
+\(\dist,\ |E|\) & distance on the torus; Lebesgue measure of a set \(E\) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:torus]{p.~\pageref*{nt:torus}}}\\
+\(\dd x\) & Lebesgue measure in the variable \(x\) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:dd]{p.~\pageref*{nt:dd}}}\\
+\(v,\ t,\ x,\ \dot x\) & a velocity, time, a point of the torus, derivative in time & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:v]{p.~\pageref*{nt:v}}}\\
+\(X^v_t\) & regular Lagrangian flow of \(v\) from time zero & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:Xv]{p.~\pageref*{nt:Xv}}}\\
+time-one map & the flow from time \(0\) to time \(1\) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:tone]{p.~\pageref*{nt:tone}}}\\
+\(G,\ h(G)\) & a measure-preserving map and its metric entropy & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:h]{p.~\pageref*{nt:h}}}\\
+\(\log\) & natural logarithm & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:log]{p.~\pageref*{nt:log}}}\\
+weakly mixing; Koopman operator & all eigenfunctions of the Koopman operator of \(G\) are constant & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:wmdef]{p.~\pageref*{nt:wmdef}}}\\
+\(k_j,\ j\) & fixed increasing integers and their index & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[growth]{p.~\pageref*{growth}}}\\
+\(\alpha,\ q_n,\ p_n\) & the number \(\sum_j2^{-k_j}\) and its dyadic approximations \(p_n/q_n\) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[alphadef]{p.~\pageref*{alphadef}}}\\
+\(\varphi,\ (c,s)\) & slowing factor and a point of \(\T^2\) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[phidef]{p.~\pageref*{phidef}}}\\
+\(\pi,\ e,\ i\) & circle constant, base of the exponential, imaginary unit (\(i\) is also used as an index) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[phidef]{p.~\pageref*{phidef}}}\\
+\(S(c,s)\) & primitive of \(\varphi\) in \(s\) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:S]{p.~\pageref*{nt:S}}}\\
+\(s(c,\sigma),\ \sigma\) & inverse of \(S(c,\cdot)\) and its variable & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:sinv]{p.~\pageref*{nt:sinv}}}\\
+\(d,\ b(s,x)\) & dimension and the given time-periodic velocity & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:b]{p.~\pageref*{nt:b}}}\\
+\(W^{1,p},\ L^p,\ C(\cdot),\ p\) & Sobolev, Lebesgue and continuous function spaces; exponent & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[bclass]{p.~\pageref*{bclass}}}\\
+\(\operatorname{div}_x\) & divergence in \(x\) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:div]{p.~\pageref*{nt:div}}}\\
+\(T\) & time-one map of \(b\) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:T]{p.~\pageref*{nt:T}}}\\
+\(W,\ (c,\sigma,x),\ \partial_c\) & time-independent velocity on \(\T^{d+2}\), its coordinates, partial derivative in \(c\) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[Wdef]{p.~\pageref*{Wdef}}}\\
+\(F\) & time-one map of \(W\) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:F]{p.~\pageref*{nt:F}}}\\
+\(y\) & point of \(\T^d\) in the model & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:y]{p.~\pageref*{nt:y}}}\\
+\(k\) & an integer: frequency, or index of an exponent or singular value & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:kk]{p.~\pageref*{nt:kk}}}\\
+\(x',\ t',\ c'\) & a prime on a point or time denotes a second one & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:short]{p.~\pageref*{nt:short}}}\\
+\(v\) & in Lemma~\ref*{lem:lip} and Lemma~\ref*{lem:cocycle}: a Sobolev velocity, of which the continuous representative is used & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:vflow]{p.~\pageref*{nt:vflow}}}\\
+\(\ap G,\ A,\ m,\ k\) & approximate derivative, its value at a point, dimensions of source and target & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:apD]{p.~\pageref*{nt:apD}}}\\
+\(\eps\) & tolerance in the definition of \(\ap G\) & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:tol]{p.~\pageref*{nt:tol}}}\\
+\(x'-x\), short difference & representative of least length of the difference & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:short]{p.~\pageref*{nt:short}}}\\
+countably Lipschitz; \(E_i,\ i\) & Lipschitz on sets \(E_i\) covering almost everything & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:clip]{p.~\pageref*{nt:clip}}}\\
+\(G_1,\ G_2,\ l\) & the two maps composed and the intermediate dimension & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:G12]{p.~\pageref*{nt:G12}}}\\
+\(g_i,\ D\) & Lipschitz map equal to the given map on \(E_i\); derivative & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:gi]{p.~\pageref*{nt:gi}}}\\
+\(E'_j,\ g'_j\) & the sets and Lipschitz maps for \(G_1\) & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:Ej]{p.~\pageref*{nt:Ej}}}\\
+\(w\) & a point of \(\T^l\) & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:w]{p.~\pageref*{nt:w}}}\\
+\(L,\ \Omega_0\) & pointwise Lipschitz exponent and set of full measure & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:L]{p.~\pageref*{nt:L}}}\\
+\(\gamma\) & the exponent \(n+1\) & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:gamma]{p.~\pageref*{nt:gamma}}}\\
+\(\eta,\ \nabla_x,\ |\cdot|\) & power of the gradient, gradient in \(x\), Euclidean norm & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:eta]{p.~\pageref*{nt:eta}}}\\
+\(M\eta\) & periodic maximal function of \(\eta\) & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:Meta]{p.~\pageref*{nt:Meta}}}\\
+\(B(x,\rho),\ \rho,\ z\) & ball, its radius, variable of integration & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:ball]{p.~\pageref*{nt:ball}}}\\
+\(C\) & positive constant, whose value may change; in \S\ref*{sec:flows} it depends only on \(n\) & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:C]{p.~\pageref*{nt:C}}}\\
+\(\mu\) & level of the maximal function & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:mu]{p.~\pageref*{nt:mu}}}\\
+\(B_i\) & disjoint balls given by the covering theorem & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:Bi]{p.~\pageref*{nt:Bi}}}\\
+\(a\) & level variable in the integral of \((M\eta)^{1/\gamma}\) & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:a]{p.~\pageref*{nt:a}}}\\
+\(\delta(t)\) & distance between two trajectories & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:deltat]{p.~\pageref*{nt:deltat}}}\\
+\(G=X^v_1\) & the time-one map in Lemma~\ref*{lem:cocycle} & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:G1v]{p.~\pageref*{nt:G1v}}}\\
+\(\log^+,\ \|\cdot\|\) & \(\max\{\log,0\}\); operator norm & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:logp]{p.~\pageref*{nt:logp}}}\\
+\(\lambda_k,\ \sigma_k\) & Lyapunov exponents and singular values & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[oseledets]{p.~\pageref*{oseledets}}}\\
+\(u\) & auxiliary time variable & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:u]{p.~\pageref*{nt:u}}}\\
+\(L'\) & the function \(L\) for the inverse flow & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:Lp]{p.~\pageref*{nt:Lp}}}\\
+\(\mathrm{Id}\) & identity map & \mbox{\hyperref[sec:flows]{\S\ref*{sec:flows}}} & \mbox{\hyperref[nt:Id]{p.~\pageref*{nt:Id}}}\\
+\(\eps_n,\ \|\cdot\|\) on reals & \(q_n\alpha-p_n\); distance to the nearest integer & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:eps]{p.~\pageref*{nt:eps}}}\\
+\(m\) & integer: order of a derivative, shift in time, or summation index & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:order]{p.~\pageref*{nt:order}}}\\
+\(\Psi\) & the change of the variable \(s\) & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:Psi]{p.~\pageref*{nt:Psi}}}\\
+\(V\) & the velocity \((\alpha,1,b)/\varphi\) & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:V]{p.~\pageref*{nt:V}}}\\
+\(\chi,\ \nabla\) & smooth test function; gradient & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:chi]{p.~\pageref*{nt:chi}}}\\
+\(\omega,\ \tau,\ f^t,\ \nu_0\) & base point \((c,s)\), time change, base flow, its invariant measure & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[taudef]{p.~\pageref*{taudef}}}\\
+\(s\in[0,1)\) & convention for the representative of \(s\) in the model & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:s01]{p.~\pageref*{nt:s01}}}\\
+\(X^b_u\) & regular Lagrangian flow of \(b\) & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:Xb]{p.~\pageref*{nt:Xb}}}\\
+\(N_t,\ \lfloor\cdot\rfloor,\ \Phi_t,\ \nu\) & number of returns, integer part, model flow, its invariant measure & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:N]{p.~\pageref*{nt:N}}}\\
+\(\Theta\) & conjugacy from the model to \(\T^{d+2}\) & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:Theta]{p.~\pageref*{nt:Theta}}}\\
+\(X^W_t\) & regular Lagrangian flow of \(W\) & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:XW]{p.~\pageref*{nt:XW}}}\\
+\(r,\ \Sigma\) & return time and the coordinates of the special flow & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:r]{p.~\pageref*{nt:r}}}\\
+\(r^{(M)},\ M\) & sum of \(r\) over \(M\) returns & \mbox{\hyperref[sec:mixing]{\S\ref*{sec:mixing}}} & \mbox{\hyperref[nt:birk]{p.~\pageref*{nt:birk}}}\\
+\(M_n\) & the number of returns \(q_n^n\) & \mbox{\hyperref[sec:mixing]{\S\ref*{sec:mixing}}} & \mbox{\hyperref[nt:Mn]{p.~\pageref*{nt:Mn}}}\\
+\(D_m(M),\ \mathrm{Re}\) & oscillatory integral in the summed return time; real part & \mbox{\hyperref[sec:mixing]{\S\ref*{sec:mixing}}} & \mbox{\hyperref[nt:Dm]{p.~\pageref*{nt:Dm}}}\\
+\(\to,\ o(1),\ O(t)\) & limit; a term tending to zero; a term bounded by a multiple of \(t\) & \mbox{\hyperref[sec:mixing]{\S\ref*{sec:mixing}}} & \mbox{\hyperref[nt:limit]{p.~\pageref*{nt:limit}}}\\
+\(\Gamma,\ \kappa,\ \ell_n\) & continuous test function, integrable weight, frequencies; in Lemma~\ref*{lem:noeigen} \(\Gamma\) is a particular such function & \mbox{\hyperref[sec:mixing]{\S\ref*{sec:mixing}}} & \mbox{\hyperref[nt:Gam]{p.~\pageref*{nt:Gam}}}\\
+\(\lambda,\ f\) & real frequency and eigenfunction & \mbox{\hyperref[sec:mixing]{\S\ref*{sec:mixing}}} & \mbox{\hyperref[nt:lam]{p.~\pageref*{nt:lam}}}\\
+\(g(c,y)\) & value of \(f\) on the section, up to the phase & \mbox{\hyperref[sec:mixing]{\S\ref*{sec:mixing}}} & \mbox{\hyperref[nt:eig]{p.~\pageref*{nt:eig}}}\\
+\(U\) & Koopman operator of \(T\) & \mbox{\hyperref[sec:mixing]{\S\ref*{sec:mixing}}} & \mbox{\hyperref[nt:U]{p.~\pageref*{nt:U}}}\\
+\(\theta,\ z_n\) & \(2\pi\lambda/10\) and \(e^{2\pi i\lambda M_n}\) & \mbox{\hyperref[sec:mixing]{\S\ref*{sec:mixing}}} & \mbox{\hyperref[nt:theta]{p.~\pageref*{nt:theta}}}\\
+\(K(c,c'),\ \langle\cdot,\cdot\rangle\) & Gram kernel of \(g(c,\cdot)\); inner product & \mbox{\hyperref[sec:mixing]{\S\ref*{sec:mixing}}} & \mbox{\hyperref[nt:K]{p.~\pageref*{nt:K}}}\\
+\(a(c)\) & weight in \(L^2(\T)\); a bar denotes the complex conjugate & \mbox{\hyperref[sec:mixing]{\S\ref*{sec:mixing}}} & \mbox{\hyperref[nt:aw]{p.~\pageref*{nt:aw}}}\\
+\(g_k\) & Fourier coefficients of \(g\) in \(c\) & \mbox{\hyperref[sec:mixing]{\S\ref*{sec:mixing}}} & \mbox{\hyperref[nt:gk]{p.~\pageref*{nt:gk}}}\\
+\(\beta\) & phase of an eigenvalue of \(F\) & \mbox{\hyperref[sec:mixing]{\S\ref*{sec:mixing}}} & \mbox{\hyperref[nt:beta]{p.~\pageref*{nt:beta}}}\\
+\(U_t\) & Koopman group of \(X^W_t\) & \mbox{\hyperref[sec:mixing]{\S\ref*{sec:mixing}}} & \mbox{\hyperref[nt:Ut]{p.~\pageref*{nt:Ut}}}\\
+\(f_k\) & Fourier components of an eigenfunction of \(F\) & \mbox{\hyperref[sec:mixing]{\S\ref*{sec:mixing}}} & \mbox{\hyperref[nt:fk]{p.~\pageref*{nt:fk}}}\\
+\(\psi\) & a square integrable function & \mbox{\hyperref[sec:mixing]{\S\ref*{sec:mixing}}} & \mbox{\hyperref[nt:psi]{p.~\pageref*{nt:psi}}}\\
+\(\xi,\ \Ent(\xi),\ h(G,\xi),\ \bigvee\) & partition, its entropy, entropy of \(G\) relative to it, join & \mbox{\hyperref[sec:entropy]{\S\ref*{sec:entropy}}} & \mbox{\hyperref[nt:ent]{p.~\pageref*{nt:ent}}}\\
+\(R,\ Q,\ P,\ Q_n,\ Q\times P\) & partitions in the entropy computation & \mbox{\hyperref[sec:entropy]{\S\ref*{sec:entropy}}} & \mbox{\hyperref[nt:part]{p.~\pageref*{nt:part}}}\\
+\(a\) (atom) & an atom of \(Q_n\) & \mbox{\hyperref[sec:entropy]{\S\ref*{sec:entropy}}} & \mbox{\hyperref[nt:atom]{p.~\pageref*{nt:atom}}}\\
+\(N_j\) & \(N_t\) at the integer time \(t=j\) & \mbox{\hyperref[sec:entropy]{\S\ref*{sec:entropy}}} & \mbox{\hyperref[entsplit]{p.~\pageref*{entsplit}}}\\
+\(\delta\) & small number in \((0,1)\) & \mbox{\hyperref[sec:entropy]{\S\ref*{sec:entropy}}} & \mbox{\hyperref[nt:delta]{p.~\pageref*{nt:delta}}}\\
+\(P'\) & the partition \(P\vee T^{-1}P\) & \mbox{\hyperref[sec:entropy]{\S\ref*{sec:entropy}}} & \mbox{\hyperref[nt:Pp]{p.~\pageref*{nt:Pp}}}\\
+\(\|b\|_\infty\) & supremum of \(|b|\) & \mbox{\hyperref[sec:exp]{\S\ref*{sec:exp}}} & \mbox{\hyperref[nt:bsup]{p.~\pageref*{nt:bsup}}}\\
+\(E,\ g,\ E_s,\ \ast\) & a Lipschitz set of \((s,y)\), the extension from it, its slice, an immaterial matrix entry & \mbox{\hyperref[sec:exp]{\S\ref*{sec:exp}}} & \mbox{\hyperref[nt:E]{p.~\pageref*{nt:E}}}\\
+\(z\) & the point \((\omega,y)\) of the model & \mbox{\hyperref[sec:exp]{\S\ref*{sec:exp}}} & \mbox{\hyperref[nt:zpt]{p.~\pageref*{nt:zpt}}}\\
+\(A_i\) & sets on which \(\ap\Theta\) is bounded with bounded inverse & \mbox{\hyperref[sec:exp]{\S\ref*{sec:exp}}} & \mbox{\hyperref[nt:Ai]{p.~\pageref*{nt:Ai}}}\\
+\(\lambda_k^T\) & Lyapunov exponents of \(T\) & \mbox{\hyperref[sec:exp]{\S\ref*{sec:exp}}} & \mbox{\hyperref[nt:lamT]{p.~\pageref*{nt:lamT}}}\\
+\(\Delta_n,\ f^\sharp,\ \psi^\sharp,\ \Lambda,\ \zeta\) & excess of the summed return time, functions read along the flow, their correlation at a shift, averaging variable & \mbox{\hyperref[sec:exp]{\S\ref*{sec:exp}}} & \mbox{\hyperref[nt:Del]{p.~\pageref*{nt:Del}}}\\
+\(\mathsf A,\ \mathsf E,\ J\) & weak limit operator, spectral measure of \(U_t\), the multiplier & \mbox{\hyperref[sec:exp]{\S\ref*{sec:exp}}} & \mbox{\hyperref[nt:opA]{p.~\pageref*{nt:opA}}}\\
+\(\Delta,\ \kappa,\ \zeta,\ \gamma\) & Laplacian on \(\T^{d+2}\); noise strength, a positive number here; a frequency; a small positive exponent & \mbox{\hyperref[sec:diss]{\S\ref*{sec:diss}}} & \mbox{\hyperref[nt:heat]{p.~\pageref*{nt:heat}}}\\
+\(U_F\) & Koopman operator of \(F\) & \mbox{\hyperref[sec:diss]{\S\ref*{sec:diss}}} & \mbox{\hyperref[nt:UF]{p.~\pageref*{nt:UF}}}\\
+\(n_*(\kappa)\) & dissipation time & \mbox{\hyperref[sec:diss]{\S\ref*{sec:diss}}} & \mbox{\hyperref[nt:nstar]{p.~\pageref*{nt:nstar}}}\\
+\(\kappa_n\) & the noise strength \(\eps_n/q_n^2\) & \mbox{\hyperref[sec:diss]{\S\ref*{sec:diss}}} & \mbox{\hyperref[nt:kapn]{p.~\pageref*{nt:kapn}}}\\
+\(g_n\) & character of \(q_nc-p_ns\) in the coordinates \((c,\sigma,x)\) & \mbox{\hyperref[sec:diss]{\S\ref*{sec:diss}}} & \mbox{\hyperref[nt:gn]{p.~\pageref*{nt:gn}}}\\
+\(\tilde g_n\) & \(g_n\) with mean removed, of norm one & \mbox{\hyperref[sec:diss]{\S\ref*{sec:diss}}} & \mbox{\hyperref[nt:tgn]{p.~\pageref*{nt:tgn}}}\\
+\(\varrho_j,\ m\) & \(\tilde g_n\) after \(j\) noisy steps; a number of steps & \mbox{\hyperref[sec:diss]{\S\ref*{sec:diss}}} & \mbox{\hyperref[nt:rhoj]{p.~\pageref*{nt:rhoj}}}\\
+\end{longtable}
+\endgroup
+
+\end{document}
